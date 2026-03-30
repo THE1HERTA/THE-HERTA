@@ -1,2 +1,55 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+'''TO CALCULATE ORBITAL VELOCITY AND ORBITAL PERIOD OF A SATELLITE USING THE FORMULA
+V = ROOT OF (GM/R) & T = 2(PI)(R/V)
+
+G = gravitational constant (6.674 × 10⁻¹¹ m³/kg·s²)
+M = Earth's mass (5.972 × 10²⁴ kg)
+r = orbital radius (Earth's radius + altitude)
+EARTHS RADIUS
+
+FOR ORB_VELOCITY:
+
+ALTITUDE KILOMETERS -> ALTUTUDE IN METERS
+ORBITAL RADIUS R = EARTH RADIUS + ALTITUDE IN METERS
+
+FOR ORBITING PERIOD:
+
+
+ '''
+# errors in comments 
+
+import math
+
+def orbital_velocity(altitude_km):          #where i made bunch of mistakes includong formula mistake
+    g = 6.674 * 10 ** -11
+    m = 5.972 * 10 ** 24
+    e_radius = 6371000
+    alt_m = altitude_km * 10 ** 3
+    r = e_radius + alt_m
+
+    V = math.sqrt(g * m / r)
+    return V
+
+
+def orbital_period(altitude_km):            #was getting multiple errors and realised e_rad was in kms and not in meters 
+    e_radius = 6371000
+    g = 6.674 * 10 ** -11
+    m = 5.972 * 10 ** 24
+    alt_m = altitude_km * 1000
+    r = e_radius + alt_m
+    V = math.sqrt(g * m / r)
+    T = (2 * math.pi * r)/V
+    return T
+
+def main():                             #i hardcoded alt_km but fixed 
+    altitude_km = 400
+    V = orbital_velocity(altitude_km)
+    T = orbital_period(altitude_km)
+    print(f"\n at {altitude_km} km :")
+    print(f"\n Orbital Velocity is: {V:.2f}")
+    print(f"\n Orbital Period is: {T:.2f} and in seconds is: {T/60:.2f} min")
+
+if __name__ == "__main__":    #can be used in another file by accessing its contents such as its functions
+    main()
